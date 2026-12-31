@@ -1,0 +1,29 @@
+class Solution {
+private:
+    bool isvalid(char& c){
+        if((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')){
+            return true;
+        }
+        return false;
+    }
+public:
+    bool isPalindrome(string s) {
+        int n = s.length();
+        int i=0,j=n-1;
+        while(i < j){
+            while(i < j && !isvalid(s[i])){
+                i++;
+            }
+            while(i < j && !isvalid(s[j])){
+                j--;
+            }
+            if(tolower(s[i]) != tolower(s[j])){
+                return false;
+            }
+            i++;
+            j--;
+        }
+
+        return true;
+    }
+};
